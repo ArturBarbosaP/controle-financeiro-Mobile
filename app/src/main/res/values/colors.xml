@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="cinzaSecundarios">#A0A0A0</color>
+    <color name="cinzaCarregando">#B2303030</color>
+    <color name="cinzaFundo">#303030</color>
+    <color name="cinzaDestaque">#242424</color>
+    <color name="cinzaCatSistema">#BCBCBC</color>
+    <color name="cinzaTop">#1E1E1E</color>
+    <color name="cinzaBottomNav">#1A1C19</color>
+    <color name="verdeBtns">#81D894</color>
+    <color name="verdeDestaque">#17C44F</color>
+    <color name="saldoPositivo">#6C91E6</color>
+    <color name="saldoNegativo">#B5393A</color>
+    <color name="corErro">#EE3A18</color>
+</resources>

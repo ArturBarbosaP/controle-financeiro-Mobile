@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/bottom_home"
+        android:title="Home"
+        android:icon="@drawable/icon_casa"
+        />
+    <item
+        android:id="@+id/bottom_lancamentos"
+        android:title="Lançamentos"
+        android:icon="@drawable/icon_dados_em_ambas_as_direcoes"
+        />
+    <item
+        android:title=""
+        android:enabled="true"
+        />
+    <item
+        android:id="@+id/bottom_grafico"
+        android:title="Gráfico"
+        android:icon="@drawable/icon_grafico"
+        />
+    <item
+        android:id="@+id/bottom_pesquisar"
+        android:title="Pesquisar"
+        android:icon="@drawable/icon_search"
+        />
+</menu>

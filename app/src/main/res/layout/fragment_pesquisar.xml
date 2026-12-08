@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/drawerLayout">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/cinzaDestaque"
+        tools:context=".PesquisarFragment">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clTop"
+            android:layout_width="match_parent"
+            android:layout_height="115dp"
+            android:background="@color/cinzaTop"
+            android:paddingTop="25dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <EditText
+                android:id="@+id/etDescricao"
+                android:layout_width="wrap_content"
+                android:layout_height="45dp"
+                android:background="@drawable/background_search"
+                android:ems="14"
+                android:fontFamily="@font/poppins"
+                android:hint="Pesquisar descrições"
+                android:inputType="text"
+                android:paddingStart="45dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/cinzaSecundarios"
+                android:textSize="15sp"
+                app:layout_constraintVertical_bias="0.515"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/ivFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginBottom="2dp"
+                app:layout_constraintBottom_toBottomOf="@+id/etDescricao"
+                app:layout_constraintStart_toStartOf="@+id/etDescricao"
+                app:layout_constraintTop_toTopOf="@+id/etDescricao"
+                app:srcCompat="@drawable/icon_filter_list"
+                app:tint="@color/cinzaSecundarios" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/tvNotFindLancamento"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:text="Nenhum lançamento encontrado"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:elevation="1dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvEmConstrucao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:text="EM DESENVOLVIMENTO!"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:elevation="1dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLancamentos"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="1dp"
+            android:background="@color/cinzaDestaque"
+            android:padding="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clTop" />
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/crlBottomSheet"
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:elevation="1dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/bottomSheet"
+                style="@style/Widget.Material3.BottomSheet"
+                android:layout_width="match_parent"
+                android:layout_height="145dp"
+                android:backgroundTint="@color/cinzaFundo"
+                android:elevation="1dp"
+                app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+                <ImageView
+                    android:id="@+id/ivMostrarBottomSheet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="20dp"
+                    android:rotation="90"
+                    android:src="@drawable/icon_arrow_back"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/cinzaSecundarios" />
+
+
+                <TextView
+                    android:id="@+id/tvSaldoMesTop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="55dp"
+                    android:fontFamily="@font/poppins"
+                    android:text="R$ 31,39"
+                    android:textColor="@color/verdeDestaque"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvTotalMesTop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/poppins"
+                    android:text="Total"
+                    android:textColor="@color/verdeDestaque"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toStartOf="@+id/tvSaldoMesTop"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvReceitasMesVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="R$ 1.562,39"
+                    android:textColor="@color/saldoPositivo"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/tvDespesasMesVal"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.71" />
+
+                <TextView
+                    android:id="@+id/tvReceitasMes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Receitas"
+                    android:textColor="@color/saldoPositivo"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="@+id/tvReceitasMesVal"
+                    app:layout_constraintStart_toStartOf="@+id/tvReceitasMesVal"
+                    app:layout_constraintTop_toBottomOf="@+id/tvReceitasMesVal" />
+
+                <TextView
+                    android:id="@+id/tvDespesasMesVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="R$ 1.227,10"
+                    android:textColor="@color/saldoNegativo"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/tvSaldoMesVal"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/tvReceitasMesVal"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.71"/>
+
+                <TextView
+                    android:id="@+id/tvDespesasMes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Despesas"
+                    android:textColor="@color/saldoNegativo"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="@+id/tvDespesasMesVal"
+                    app:layout_constraintStart_toStartOf="@+id/tvDespesasMesVal"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDespesasMesVal" />
+
+                <TextView
+                    android:id="@+id/tvSaldoMesVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="R$ 31,39"
+                    android:textColor="@color/verdeDestaque"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/tvDespesasMesVal"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.71"/>
+
+                <TextView
+                    android:id="@+id/tvSaldoMes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Saldo"
+                    android:textColor="@color/verdeDestaque"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="@+id/tvSaldoMesVal"
+                    app:layout_constraintStart_toStartOf="@+id/tvSaldoMesVal"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSaldoMesVal" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigationView"
+        android:backgroundTint="@color/cinzaFundo"
+        android:layout_width="350dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/clNavigationView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <TextView
+                    android:id="@+id/tvFiltro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Filtros"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="55dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvTipo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Tipo"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    app:layout_constraintStart_toStartOf="@+id/radioGroup"
+                    app:layout_constraintTop_toBottomOf="@+id/tvFiltro"/>
+
+                <RadioGroup
+                    android:id="@+id/radioGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTipo">
+
+                    <RadioButton
+                        android:id="@+id/rbDespesa"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:fontFamily="@font/poppins"
+                        android:text="Despesa"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        app:buttonTint="@color/verdeDestaque" />
+
+                    <RadioButton
+                        android:id="@+id/rbReceita"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:fontFamily="@font/poppins"
+                        android:text="Receita"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        app:buttonTint="@color/verdeDestaque" />
+
+                    <RadioButton
+                        android:id="@+id/rbTransf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
+                        android:text="Transf."
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        app:buttonTint="@color/verdeDestaque" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/btnCategoria"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/background_edit_text"
+                    android:ems="12"
+                    android:fontFamily="@font/poppins"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:text="Categoria"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/cinzaSecundarios"
+                    android:textSize="15sp"
+                    app:backgroundTint="@color/verdeBtns"
+                    app:layout_constraintEnd_toEndOf="@+id/radioGroup"
+                    app:layout_constraintStart_toStartOf="@+id/radioGroup"
+                    app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
+
+                <TextView
+                    android:id="@+id/tvDataDe"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Data a partir de"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:layout_marginTop="30dp"
+                    app:layout_constraintStart_toStartOf="@+id/radioGroup"
+                    app:layout_constraintTop_toBottomOf="@+id/btnCategoria"/>
+
+                <EditText
+                    android:id="@+id/etDataDe"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/background_edit_text"
+                    android:ems="12"
+                    android:enabled="false"
+                    android:fontFamily="@font/poppins"
+                    android:paddingStart="12dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="12dp"
+                    android:text="02/01/2025"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/cinzaSecundarios"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="@+id/btnCategoria"
+                    app:layout_constraintStart_toStartOf="@+id/btnCategoria"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDataDe" />
+
+                <ImageView
+                    android:id="@+id/ivDataDe"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="3dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/etDataDe"
+                    app:layout_constraintEnd_toEndOf="@+id/etDataDe"
+                    app:layout_constraintTop_toTopOf="@+id/etDataDe"
+                    app:srcCompat="@drawable/icon_calendar"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/tvDataAte"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Até"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:layout_marginTop="10dp"
+                    app:layout_constraintStart_toStartOf="@+id/radioGroup"
+                    app:layout_constraintTop_toBottomOf="@+id/etDataDe"/>
+
+                <EditText
+                    android:id="@+id/etDataAte"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/background_edit_text"
+                    android:ems="12"
+                    android:enabled="false"
+                    android:fontFamily="@font/poppins"
+                    android:paddingStart="12dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="12dp"
+                    android:text="02/01/2025"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/cinzaSecundarios"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="@+id/etDataDe"
+                    app:layout_constraintStart_toStartOf="@+id/etDataDe"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDataAte" />
+
+                <ImageView
+                    android:id="@+id/ivDataAte"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="3dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/etDataAte"
+                    app:layout_constraintEnd_toEndOf="@+id/etDataAte"
+                    app:layout_constraintTop_toTopOf="@+id/etDataAte"
+                    app:srcCompat="@drawable/icon_calendar"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/tvConta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Conta"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="30dp"
+                    android:textSize="15sp"
+                    app:layout_constraintStart_toStartOf="@+id/radioGroup"
+                    app:layout_constraintTop_toBottomOf="@+id/etDataAte"/>
+
+                <Spinner
+                    android:id="@+id/spConta"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:backgroundTint="@color/verdeDestaque"
+                    android:dropDownWidth="match_parent"
+                    android:spinnerMode="dropdown"
+                    android:popupBackground="@color/cinzaDestaque"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="11dp"
+                    app:layout_constraintEnd_toEndOf="@+id/etDataAte"
+                    app:layout_constraintStart_toStartOf="@+id/etDataAte"
+                    app:layout_constraintTop_toBottomOf="@+id/tvConta" />
+
+                <View
+                    android:id="@+id/vwSpinnerConta"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/background_edit_text"
+                    app:layout_constraintBottom_toBottomOf="@+id/spConta"
+                    app:layout_constraintEnd_toEndOf="@+id/spConta"
+                    app:layout_constraintStart_toStartOf="@+id/spConta"
+                    app:layout_constraintTop_toTopOf="@+id/spConta" />
+
+                <TextView
+                    android:id="@+id/tvCartao"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Cartão"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="30dp"
+                    android:textSize="15sp"
+                    app:layout_constraintStart_toStartOf="@+id/radioGroup"
+                    app:layout_constraintTop_toBottomOf="@+id/spConta"/>
+
+                <Spinner
+                    android:id="@+id/spCartao"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:backgroundTint="@color/verdeDestaque"
+                    android:dropDownWidth="match_parent"
+                    android:spinnerMode="dropdown"
+                    android:popupBackground="@color/cinzaDestaque"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="11dp"
+                    app:layout_constraintEnd_toEndOf="@+id/btnCategoria"
+                    app:layout_constraintStart_toStartOf="@+id/btnCategoria"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCartao" />
+
+                <View
+                    android:id="@+id/vwSpinnerCartao"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/background_edit_text"
+                    app:layout_constraintBottom_toBottomOf="@+id/spCartao"
+                    app:layout_constraintEnd_toEndOf="@+id/spCartao"
+                    app:layout_constraintStart_toStartOf="@+id/spCartao"
+                    app:layout_constraintTop_toTopOf="@+id/spCartao" />
+
+                <EditText
+                    android:id="@+id/etObservacoes"
+                    android:layout_width="0dp"
+                    android:layout_height="85dp"
+                    android:layout_marginTop="40dp"
+                    android:background="@drawable/background_edit_text"
+                    android:ems="12"
+                    android:fontFamily="@font/poppins"
+                    android:hint="Observações"
+                    android:gravity="top"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="3dp"
+                    android:paddingTop="5dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/cinzaSecundarios"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="@+id/spCartao"
+                    app:layout_constraintStart_toStartOf="@+id/spCartao"
+                    app:layout_constraintTop_toBottomOf="@+id/spCartao" />
+
+                <View
+                    android:id="@+id/vwFundo"
+                    android:layout_width="350dp"
+                    android:layout_height="760dp"
+                    android:background="@color/cinzaCarregando"
+                    android:elevation="1dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <CalendarView
+                    android:id="@+id/cvCalendario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/background_card"
+                    android:backgroundTint="@color/cinzaDestaque"
+                    android:dateTextAppearance="@style/CalendarViewCustom.dateTextAppearance"
+                    android:elevation="1dp"
+                    android:outlineSpotShadowColor="@color/cinzaDestaque"
+                    android:padding="10dp"
+                    android:theme="@style/CalendarViewCustom"
+                    android:weekDayTextAppearance="@style/CalendarViewCustom.weekDayTextAppearance"
+                    app:layout_constraintBottom_toBottomOf="@+id/vwFundo"
+                    app:layout_constraintEnd_toEndOf="@+id/vwFundo"
+                    app:layout_constraintStart_toStartOf="@+id/vwFundo"
+                    app:layout_constraintTop_toTopOf="@+id/vwFundo" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCategorias"
+                    android:layout_width="match_parent"
+                    android:layout_height="600dp"
+                    android:background="@drawable/background_card"
+                    android:backgroundTint="@color/cinzaDestaque"
+                    android:elevation="2dp"
+                    android:padding="20dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/vwFundo"
+                    app:layout_constraintEnd_toEndOf="@+id/vwFundo"
+                    app:layout_constraintStart_toStartOf="@+id/vwFundo"
+                    app:layout_constraintTop_toTopOf="@+id/vwFundo" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </ScrollView>
+
+    </com.google.android.material.navigation.NavigationView>
+
+</androidx.drawerlayout.widget.DrawerLayout>

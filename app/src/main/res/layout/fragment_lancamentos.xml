@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/frameLayoutLancamento"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cinzaDestaque"
+    tools:context=".LancamentosFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTop"
+        android:layout_width="match_parent"
+        android:layout_height="115dp"
+        android:background="@color/cinzaTop"
+        android:paddingTop="25dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ivEsquerda"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/icon_arrow_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_chainStyle="spread_inside"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvMesAnt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:fontFamily="@font/poppins"
+            android:text="Fevereiro"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivEsquerda"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.515" />
+
+        <View
+            android:id="@+id/vwMesAtual"
+            android:layout_width="95dp"
+            android:layout_height="35dp"
+            android:background="@drawable/background_card"
+            android:backgroundTint="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvMesAtual"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:text="Fevereiro"
+            android:textColor="@color/cinzaTop"
+            android:textSize="15sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.515"/>
+
+        <TextView
+            android:id="@+id/tvMesProx"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:text="Fevereiro"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:layout_marginEnd="5dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ivDireita"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.515"/>
+
+        <ImageView
+            android:id="@+id/ivDireita"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/icon_arrow_forward"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/tvSemLancamento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:text="Nenhum lançamento no período"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:elevation="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSemLancamentoDesc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:text="Toque em + para adicionar um lançamento"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        android:elevation="1dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSemLancamento" />
+
+    <View
+        android:id="@+id/vwSemLancamento"
+        android:layout_width="1.5dp"
+        android:layout_height="245dp"
+        android:background="@drawable/background_card"
+        android:backgroundTint="@color/cinzaSecundarios"
+        android:elevation="1dp"
+        android:layout_marginTop="30dp"
+        app:layout_constraintTop_toBottomOf="@id/tvSemLancamentoDesc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <ImageView
+        android:id="@+id/ivSemLancamento"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:src="@drawable/icon_rounded_arrow_down"
+        android:elevation="1dp"
+        app:tint="@color/cinzaSecundarios"
+        android:scaleType="fitStart"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/vwSemLancamento" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLancamentos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="1dp"
+        android:background="@color/cinzaDestaque"
+        android:padding="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/clTop" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/crlBottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:elevation="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bottomSheet"
+            style="@style/Widget.Material3.BottomSheet"
+            android:layout_width="match_parent"
+            android:layout_height="145dp"
+            android:backgroundTint="@color/cinzaFundo"
+            android:elevation="1dp"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+            <ImageView
+                android:id="@+id/ivMostrarBottomSheet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="20dp"
+                android:rotation="90"
+                android:src="@drawable/icon_arrow_back"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/cinzaSecundarios" />
+
+
+            <TextView
+                android:id="@+id/tvSaldoMesTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="55dp"
+                android:fontFamily="@font/poppins"
+                android:text="R$ 31,39"
+                android:textColor="@color/verdeDestaque"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvTotalMesTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/poppins"
+                android:text="Total"
+                android:textColor="@color/verdeDestaque"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toStartOf="@+id/tvSaldoMesTop"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchSaldo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                app:layout_constraintBottom_toBottomOf="@+id/ivMostrarBottomSheet"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/ivMostrarBottomSheet"
+                app:thumbTint="@drawable/switch_thumb"
+                app:trackTint="@drawable/switch_track" />
+
+            <TextView
+                android:id="@+id/tvSwitchSaldo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:text="Mensal"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:layout_marginStart="10dp"
+                app:layout_constraintBottom_toBottomOf="@+id/switchSaldo"
+                app:layout_constraintStart_toEndOf="@+id/switchSaldo"
+                app:layout_constraintTop_toTopOf="@+id/switchSaldo" />
+
+            <TextView
+                android:id="@+id/tvReceitasMesVal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:text="R$ 1.562,39"
+                android:textColor="@color/saldoPositivo"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/tvDespesasMesVal"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.71" />
+
+            <TextView
+                android:id="@+id/tvReceitasMes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:text="Receitas"
+                android:textColor="@color/saldoPositivo"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="@+id/tvReceitasMesVal"
+                app:layout_constraintStart_toStartOf="@+id/tvReceitasMesVal"
+                app:layout_constraintTop_toBottomOf="@+id/tvReceitasMesVal" />
+
+            <TextView
+                android:id="@+id/tvDespesasMesVal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:text="R$ 1.227,10"
+                android:textColor="@color/saldoNegativo"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/tvSaldoMesVal"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/tvReceitasMesVal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.71"/>
+
+            <TextView
+                android:id="@+id/tvDespesasMes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:text="Despesas"
+                android:textColor="@color/saldoNegativo"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="@+id/tvDespesasMesVal"
+                app:layout_constraintStart_toStartOf="@+id/tvDespesasMesVal"
+                app:layout_constraintTop_toBottomOf="@+id/tvDespesasMesVal" />
+
+            <TextView
+                android:id="@+id/tvSaldoMesVal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:text="R$ 31,39"
+                android:textColor="@color/verdeDestaque"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/tvDespesasMesVal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.71"/>
+
+            <TextView
+                android:id="@+id/tvSaldoMes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:text="Saldo"
+                android:textColor="@color/verdeDestaque"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="@+id/tvSaldoMesVal"
+                app:layout_constraintStart_toStartOf="@+id/tvSaldoMesVal"
+                app:layout_constraintTop_toBottomOf="@+id/tvSaldoMesVal" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cinzaFundo"
+    tools:context=".AddLancamentosActivity">
+
+    <TextView
+        android:id="@+id/tvAddLancamento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:fontFamily="@font/poppins"
+        android:text="Adicionar lançamento"
+        android:textColor="@color/white"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvAddLancamento">
+
+        <RadioButton
+            android:id="@+id/rbDespesa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/poppins"
+            android:text="Despesa"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:buttonTint="@color/verdeDestaque" />
+
+        <RadioButton
+            android:id="@+id/rbReceita"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/poppins"
+            android:text="Receita"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:buttonTint="@color/verdeDestaque" />
+
+        <RadioButton
+            android:id="@+id/rbTransf"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:text="Transf."
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:buttonTint="@color/verdeDestaque" />
+    </RadioGroup>
+
+    <EditText
+        android:id="@+id/etValor"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:hint="Valor"
+        android:inputType="numberDecimal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="3dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
+
+    <EditText
+        android:id="@+id/etDescricao"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:hint="Descrição"
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="3dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etValor" />
+
+    <Button
+        android:id="@+id/btnCategoria"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:text="Categoria"
+        android:textAlignment="viewStart"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:backgroundTint="@color/verdeBtns"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etDescricao" />
+
+    <Spinner
+        android:id="@+id/spConta"
+        android:layout_width="0dp"
+        android:layout_height="45dp"
+        android:backgroundTint="@color/verdeDestaque"
+        android:dropDownWidth="match_parent"
+        android:spinnerMode="dropdown"
+        android:popupBackground="@color/cinzaDestaque"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="11dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintEnd_toEndOf="@+id/btnCategoria"
+        app:layout_constraintStart_toStartOf="@+id/btnCategoria"
+        app:layout_constraintTop_toBottomOf="@+id/btnCategoria" />
+
+    <View
+        android:id="@+id/vwSpinnerConta"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/background_edit_text"
+        app:layout_constraintBottom_toBottomOf="@+id/spConta"
+        app:layout_constraintEnd_toEndOf="@+id/spConta"
+        app:layout_constraintStart_toStartOf="@+id/spConta"
+        app:layout_constraintTop_toTopOf="@+id/spConta" />
+
+    <Spinner
+        android:id="@+id/spCartao"
+        android:layout_width="0dp"
+        android:layout_height="45dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="@color/verdeDestaque"
+        android:dropDownWidth="match_parent"
+        android:spinnerMode="dropdown"
+        android:popupBackground="@color/cinzaDestaque"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="11dp"
+        app:layout_constraintEnd_toEndOf="@+id/btnCategoria"
+        app:layout_constraintStart_toStartOf="@+id/btnCategoria"
+        app:layout_constraintTop_toBottomOf="@+id/spConta" />
+
+    <View
+        android:id="@+id/vwSpinnerCartao"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/background_edit_text"
+        app:layout_constraintBottom_toBottomOf="@+id/spCartao"
+        app:layout_constraintEnd_toEndOf="@+id/spCartao"
+        app:layout_constraintStart_toStartOf="@+id/spCartao"
+        app:layout_constraintTop_toTopOf="@+id/spCartao" />
+
+    <EditText
+        android:id="@+id/etData"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:enabled="false"
+        android:fontFamily="@font/poppins"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="3dp"
+        android:text="02/01/2025"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spCartao" />
+
+    <ImageView
+        android:id="@+id/ivData"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="3dp"
+        app:layout_constraintBottom_toBottomOf="@+id/etData"
+        app:layout_constraintEnd_toEndOf="@+id/etData"
+        app:layout_constraintTop_toTopOf="@+id/etData"
+        app:srcCompat="@drawable/icon_calendar"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/tvParcelas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:text="Parcelas:"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toBottomOf="@+id/etParcelas"
+        app:layout_constraintEnd_toStartOf="@+id/etParcelas"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintStart_toStartOf="@+id/etData"
+        app:layout_constraintTop_toTopOf="@+id/etParcelas" />
+
+    <EditText
+        android:id="@+id/etParcelas"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="3"
+        android:fontFamily="@font/poppins"
+        android:inputType="number"
+        android:paddingTop="3dp"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toStartOf="@+id/tvFixo"
+        app:layout_constraintStart_toEndOf="@+id/tvParcelas"
+        app:layout_constraintTop_toBottomOf="@+id/etData" />
+
+    <TextView
+        android:id="@+id/tvFixo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:text="Fixo:"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toBottomOf="@+id/etParcelas"
+        app:layout_constraintEnd_toStartOf="@+id/switchFixo"
+        app:layout_constraintStart_toEndOf="@+id/etParcelas"
+        app:layout_constraintTop_toTopOf="@+id/etParcelas" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switchFixo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/etParcelas"
+        app:layout_constraintEnd_toEndOf="@+id/etData"
+        app:layout_constraintStart_toEndOf="@+id/tvFixo"
+        app:layout_constraintTop_toTopOf="@+id/etParcelas"
+        app:thumbTint="@drawable/switch_thumb"
+        app:trackTint="@drawable/switch_track" />
+
+    <EditText
+        android:id="@+id/etObservacoes"
+        android:layout_width="wrap_content"
+        android:layout_height="85dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:hint="Observações"
+        android:inputType="textMultiLine"
+        android:gravity="top"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="3dp"
+        android:paddingTop="5dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etParcelas" />
+
+    <Button
+        android:id="@+id/btnInserir"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/background_btns"
+        android:fontFamily="@font/poppins"
+        android:text="Inserir"
+        android:textColor="@color/cinzaFundo"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/verdeBtns"
+        app:layout_constraintEnd_toStartOf="@+id/btnLimpar"
+        app:layout_constraintStart_toStartOf="@+id/etObservacoes"
+        app:layout_constraintTop_toBottomOf="@+id/etObservacoes" />
+
+    <Button
+        android:id="@+id/btnLimpar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="50dp"
+        android:background="@drawable/background_btns"
+        android:fontFamily="@font/poppins"
+        android:text="Limpar"
+        android:textColor="@color/cinzaFundo"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/verdeBtns"
+        app:layout_constraintEnd_toEndOf="@+id/etObservacoes"
+        app:layout_constraintStart_toEndOf="@+id/btnInserir"
+        app:layout_constraintTop_toBottomOf="@+id/etObservacoes" />
+
+    <View
+        android:id="@+id/vwFundo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/cinzaCarregando"
+        android:elevation="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <CalendarView
+        android:id="@+id/cvCalendario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/background_card"
+        android:backgroundTint="@color/cinzaDestaque"
+        android:dateTextAppearance="@style/CalendarViewCustom.dateTextAppearance"
+        android:elevation="1dp"
+        android:outlineSpotShadowColor="@color/cinzaDestaque"
+        android:padding="10dp"
+        android:theme="@style/CalendarViewCustom"
+        android:weekDayTextAppearance="@style/CalendarViewCustom.weekDayTextAppearance"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCategorias"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="150dp"
+        android:layout_marginEnd="25dp"
+        android:layout_marginBottom="150dp"
+        android:background="@drawable/background_card"
+        android:backgroundTint="@color/cinzaDestaque"
+        android:elevation="2dp"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

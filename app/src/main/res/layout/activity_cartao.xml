@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cinzaFundo"
+    tools:context=".CartaoActivity">
+
+    <TextView
+        android:id="@+id/tvMeusCartoes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:fontFamily="@font/poppins"
+        android:text="Meus Cartões"
+        android:textColor="@color/white"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvDescricaoCartao"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/poppins"
+        android:text="Selecione um cartão para editar"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvMeusCartoes" />
+
+    <TextView
+        android:id="@+id/tvIdCartao"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/poppins"
+        android:text="ID"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/etIdCartao"
+        app:layout_constraintTop_toBottomOf="@+id/tvDescricaoCartao" />
+
+    <EditText
+        android:id="@+id/etIdCartao"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="3"
+        android:enabled="false"
+        android:fontFamily="@font/poppins"
+        android:inputType="number"
+        android:paddingTop="3dp"
+        android:textAlignment="center"
+        android:textColor="@color/cinzaSecundarios"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintStart_toStartOf="@+id/etLimite"
+        app:layout_constraintTop_toBottomOf="@+id/tvIdCartao" />
+
+    <TextView
+        android:id="@+id/tvContaCartao"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/poppins"
+        android:text="Conta"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/etContaCartao"
+        app:layout_constraintTop_toBottomOf="@+id/tvDescricaoCartao" />
+
+    <EditText
+        android:id="@+id/etContaCartao"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="6"
+        android:enabled="false"
+        android:fontFamily="@font/poppins"
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:textColor="@color/cinzaSecundarios"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="@+id/etLimite"
+        app:layout_constraintTop_toBottomOf="@+id/tvContaCartao" />
+
+    <TextView
+        android:id="@+id/tvNome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/poppins"
+        android:text="Nome"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/etNome"
+        app:layout_constraintTop_toBottomOf="@+id/etIdCartao" />
+
+    <EditText
+        android:id="@+id/etNome"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:hint="Nome"
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvNome" />
+
+    <TextView
+        android:id="@+id/tvLimite"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:text="Limite"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="2dp"
+        app:layout_constraintStart_toStartOf="@+id/etLimite"
+        app:layout_constraintTop_toBottomOf="@+id/etNome" />
+
+    <EditText
+        android:id="@+id/etLimite"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:hint="Limite"
+        android:inputType="numberDecimal"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvLimite" />
+
+    <TextView
+        android:id="@+id/tvLimiteDisp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/poppins"
+        android:text="Limite Disponível"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/etLimiteDisp"
+        app:layout_constraintTop_toBottomOf="@+id/etLimite" />
+
+    <EditText
+        android:id="@+id/etLimiteDisp"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:hint="Limite Disponível"
+        android:inputType="numberDecimal"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvLimiteDisp" />
+
+    <TextView
+        android:id="@+id/tvValorParcelado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/poppins"
+        android:text="Valor Parcelado"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/etValorParcelado"
+        app:layout_constraintTop_toBottomOf="@+id/etLimiteDisp" />
+
+    <EditText
+        android:id="@+id/etValorParcelado"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:fontFamily="@font/poppins"
+        android:hint="Valor Parcelado"
+        android:inputType="numberDecimal"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvValorParcelado" />
+
+    <TextView
+        android:id="@+id/tvFechamento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/poppins"
+        android:text="Fechamento da fatura"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/etFechamento"
+        app:layout_constraintTop_toBottomOf="@+id/etValorParcelado" />
+
+    <EditText
+        android:id="@+id/etFechamento"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:enabled="false"
+        android:fontFamily="@font/poppins"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:text="02/01/2025"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvFechamento" />
+
+    <ImageView
+        android:id="@+id/ivFechamento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="3dp"
+        app:layout_constraintBottom_toBottomOf="@+id/etFechamento"
+        app:layout_constraintEnd_toEndOf="@+id/etFechamento"
+        app:layout_constraintTop_toTopOf="@+id/etFechamento"
+        app:srcCompat="@drawable/icon_calendar"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/tvVencimento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/poppins"
+        android:text="Vencimento da fatura"
+        android:textColor="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/etVencimento"
+        app:layout_constraintTop_toBottomOf="@+id/etFechamento" />
+
+    <EditText
+        android:id="@+id/etVencimento"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:background="@drawable/background_edit_text"
+        android:ems="12"
+        android:enabled="false"
+        android:fontFamily="@font/poppins"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:text="02/01/2025"
+        android:textColor="@color/white"
+        android:textColorHint="@color/cinzaSecundarios"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvVencimento" />
+
+    <ImageView
+        android:id="@+id/ivVencimento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="3dp"
+        app:layout_constraintBottom_toBottomOf="@+id/etVencimento"
+        app:layout_constraintEnd_toEndOf="@+id/etVencimento"
+        app:layout_constraintTop_toTopOf="@+id/etVencimento"
+        app:srcCompat="@drawable/icon_calendar"
+        app:tint="@color/white" />
+
+    <Button
+        android:id="@+id/btnAlterar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/background_btns"
+        android:fontFamily="@font/poppins"
+        android:text="Alterar"
+        android:textColor="@color/cinzaFundo"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/verdeBtns"
+        app:layout_constraintEnd_toStartOf="@+id/btnVoltar"
+        app:layout_constraintStart_toStartOf="@+id/etVencimento"
+        app:layout_constraintTop_toBottomOf="@+id/etVencimento" />
+
+    <Button
+        android:id="@+id/btnVoltar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="50dp"
+        android:background="@drawable/background_btns"
+        android:fontFamily="@font/poppins"
+        android:text="Voltar"
+        android:textColor="@color/cinzaFundo"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/verdeBtns"
+        app:layout_constraintEnd_toEndOf="@+id/etVencimento"
+        app:layout_constraintStart_toEndOf="@+id/btnAlterar"
+        app:layout_constraintTop_toBottomOf="@+id/etVencimento" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMeusCartoes"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="50dp"
+        android:background="@drawable/background_card"
+        android:backgroundTint="@color/cinzaDestaque"
+        android:elevation="1dp"
+        android:paddingStart="10dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvDescricaoCartao" />
+
+    <View
+        android:id="@+id/vwFundo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/cinzaCarregando"
+        android:elevation="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <CalendarView
+        android:id="@+id/cvCalendario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/background_card"
+        android:backgroundTint="@color/cinzaDestaque"
+        android:dateTextAppearance="@style/CalendarViewCustom.dateTextAppearance"
+        android:elevation="1dp"
+        android:outlineSpotShadowColor="@color/cinzaDestaque"
+        android:padding="10dp"
+        android:theme="@style/CalendarViewCustom"
+        android:weekDayTextAppearance="@style/CalendarViewCustom.weekDayTextAppearance"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
