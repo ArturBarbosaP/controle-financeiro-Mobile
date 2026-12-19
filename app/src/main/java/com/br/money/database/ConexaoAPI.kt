@@ -40,7 +40,7 @@ object ConexaoAPI {
             .create()
 
         return Retrofit.Builder()
-            .baseUrl(ResolvedorURL.urlBase)
+            .baseUrl(ResolvedorURL.urlApi)
             .client(client)
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()

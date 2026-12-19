@@ -95,42 +95,7 @@ class LoginActivity : AppCompatActivity() {
             }
         })
 
-        lifecycleScope.launch(Dispatchers.Main) {
-            manipularControles(false)
-            try {
-                ResolvedorURL.resolver()
-
-                if (ResolvedorURL.status == StatusConexao.SemConexao){ //exibindo erro se não tiver conexão com a api
-                    exibirErro(findViewById(R.id.main), "Sem conexão com a API!", Snackbar.LENGTH_LONG)
-                    return@launch
-                }
-
-                val token = TokenStorage.obter(applicationContext)
-
-                if (!token.isNullOrBlank()){
-                    try {
-                        ConexaoAPI.token = token
-                        val usuario = ConexaoAPI.executar(applicationContext) { api -> api.validarToken() }!! //validando token
-                        usuario_nome = usuario.nome
-                        biometricPrompt.authenticate(promptInfo)
-                    } catch (e: Exception) {
-                        if (e.message == "Sessão inválida ou expirada!"){
-                            TokenStorage.limpar(applicationContext)
-                            ConexaoAPI.token = ""
-                            exibirErro(findViewById(R.id.main), "Faça login novamente!", Snackbar.LENGTH_SHORT)
-                        }
-                        else{
-                            Toast.makeText(applicationContext, e.message, Toast.LENGTH_LONG).show()
-                        }
-                    }
-                }
-            } catch (e: Exception){
-                Toast.makeText(applicationContext, e.message, Toast.LENGTH_LONG).show()
-            }
-            finally {
-                manipularControles(true)
-            }
-        }
+        entrar(biometricPrompt, promptInfo, true)
 
         ivMostrarSenha.setOnClickListener {//escondendo e mostrando a senha
             mostrarSenha = !mostrarSenha
@@ -140,27 +105,68 @@ class LoginActivity : AppCompatActivity() {
         }
 
         btnEntrar.setOnClickListener {
-            val login = LoginModel().apply {
-                this.usuario = etUsuario.text.toString()
-                this.senha = etSenha.text.toString()
-            }
+            entrar(biometricPrompt, promptInfo, false)
+        }
+    }
 
-            lifecycleScope.launch(Dispatchers.Main) {
-                try {
-                    val ret = ConexaoAPI.executar(applicationContext) { api -> api.login(login) }!!
-                    usuario_nome = ret.nome
-                    ConexaoAPI.token = ret.token
+    private fun entrar(biometricPrompt: BiometricPrompt, promptInfo: BiometricPrompt.PromptInfo, vemLoad: Boolean) {
+        manipularControles(false)
 
-                    if (switchLogado.isChecked)
-                        TokenStorage.salvar(applicationContext, ret.token)
-                    else
-                        TokenStorage.limpar(applicationContext)
+        val login = LoginModel().apply {
+            this.usuario = etUsuario.text.toString()
+            this.senha = etSenha.text.toString()
+        }
 
-                    biometricPrompt.authenticate(promptInfo)
-                } catch (e: Exception){
-                    exibirErro(findViewById(R.id.main), e.message ?: "Erro ao logar", Snackbar.LENGTH_LONG)
-                }
-            }
+        lifecycleScope.launch(Dispatchers.Main) {
+           try {
+               ResolvedorURL.resolver()
+
+               if (ResolvedorURL.status == StatusConexao.SemConexao) { //exibindo erro se não tiver conexão com a api
+                   exibirErro(findViewById(R.id.main), "Sem conexão com a API!", Snackbar.LENGTH_LONG)
+                   return@launch
+               }
+
+               val token = TokenStorage.obter(applicationContext)
+
+               if (token.isNullOrBlank()) { //sem token, fazer login
+                   if (vemLoad) return@launch //retornando pra não dar erro de login e senha não preenchidos
+                   try {
+                       val ret = ConexaoAPI.executar(applicationContext) { api -> api.login(login) }!!
+                       usuario_nome = ret.nome
+                       ConexaoAPI.token = ret.token
+
+                       if (switchLogado.isChecked)
+                           TokenStorage.salvar(applicationContext, ret.token)
+                       else
+                           TokenStorage.limpar(applicationContext)
+
+                       biometricPrompt.authenticate(promptInfo)
+                   } catch (e: Exception){
+                       exibirErro(findViewById(R.id.main), e.message ?: "Erro ao logar", Snackbar.LENGTH_LONG)
+                   }
+               }
+               else {
+                   try {
+                       ConexaoAPI.token = token
+                       val usuario = ConexaoAPI.executar(applicationContext) { api -> api.validarToken() }!! //validando token
+                       usuario_nome = usuario.nome
+                       biometricPrompt.authenticate(promptInfo)
+                   } catch (e: Exception) {
+                       if (e.message == "Sessão inválida ou expirada!"){
+                           TokenStorage.limpar(applicationContext)
+                           ConexaoAPI.token = ""
+                           exibirErro(findViewById(R.id.main), "Faça login novamente!", Snackbar.LENGTH_SHORT)
+                       }
+                       else{
+                           Toast.makeText(applicationContext, e.message, Toast.LENGTH_LONG).show()
+                       }
+                   }
+               }
+           } catch (e: Exception) {
+               Toast.makeText(applicationContext, e.message, Toast.LENGTH_LONG).show()
+           } finally {
+               manipularControles(true)
+           }
         }
     }
 

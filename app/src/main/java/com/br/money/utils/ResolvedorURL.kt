@@ -16,8 +16,10 @@ object ResolvedorURL {
     private const val PORTA = 5246
     private const val TIMEOUT_SEGUNDOS = 5L
 
-    var urlBase: String = "http://$HOST:$PORTA/api/"
-        private  set
+    private var urlBase: String = "http://$HOST:$PORTA"
+
+    var urlApi: String = "$urlBase/api/"
+    var urlCheck: String = "$urlBase/health"
 
     var status: StatusConexao = StatusConexao.SemConexao
         private set
@@ -33,7 +35,7 @@ object ResolvedorURL {
 
     private fun testarConexao(): Boolean {
         return try {
-            val request = Request.Builder().url(urlBase).build()
+            val request = Request.Builder().url(urlCheck).build()
             clientTest.newCall(request).execute().use { true }
         } catch (_: Exception) {
             false
