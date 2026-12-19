@@ -98,7 +98,7 @@ class LoginActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.Main) {
             manipularControles(false)
             try {
-                ResolvedorURL.resolver(applicationContext)
+                ResolvedorURL.resolver()
 
                 if (ResolvedorURL.status == StatusConexao.SemConexao){ //exibindo erro se não tiver conexão com a api
                     exibirErro(findViewById(R.id.main), "Sem conexão com a API!", Snackbar.LENGTH_LONG)

@@ -32,7 +32,7 @@ class NotificacaoPreLancamentoWorker(
         try {
             val text: String
 
-            ResolvedorURL.resolver(appContext)
+            ResolvedorURL.resolver()
 
             if (ConexaoAPI.token.isEmpty()){
                 val tokenSalvo = TokenStorage.obter(appContext)

@@ -12,18 +12,26 @@ android {
         minSdk = 30
         targetSdk = 34
         versionCode = 7
-        versionName = "7.0.5"
+        versionName = "7.0.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     buildTypes {
+        debug {
+            buildConfigField("String", "API_HOST", "\"10.0.2.2\"")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("String", "API_HOST", "\"clodomiro.lan\"")
         }
     }
     compileOptions {
