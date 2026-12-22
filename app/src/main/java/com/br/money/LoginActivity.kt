@@ -1,7 +1,9 @@
 package com.br.money
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
@@ -11,6 +13,8 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.ViewCompat
@@ -31,13 +35,52 @@ import com.br.money.Money.Companion.usuario_nome
 import com.br.money.models.LoginModel
 import kotlinx.coroutines.Dispatchers
 
-private lateinit var ivMostrarSenha: ImageView
-private lateinit var etUsuario: EditText
-private lateinit var etSenha: EditText
-private lateinit var switchLogado: SwitchCompat
-private lateinit var btnEntrar: Button
-
 class LoginActivity : AppCompatActivity() {
+    private lateinit var ivMostrarSenha: ImageView
+    private lateinit var etUsuario: EditText
+    private lateinit var etSenha: EditText
+    private lateinit var switchLogado: SwitchCompat
+    private lateinit var btnEntrar: Button
+    private lateinit var biometricPrompt: BiometricPrompt
+    private lateinit var promptInfo: BiometricPrompt.PromptInfo
+
+    private data class Permissao(
+        val nome: String,
+        val descricao: String,
+        val apiMinima: Int
+    )
+    private val permissoesNecessarias = listOf( //adicionar novas permissões aqui
+        Permissao(
+            nome = "android.permission.ACCESS_LOCAL_NETWORK",
+            descricao = "Acesso à rede local, necessário para conexão com a API na rede local.",
+            apiMinima = 37
+        )
+    )
+
+    private val permissionLauncher =
+        registerForActivityResult(
+            ActivityResultContracts.RequestMultiplePermissions()
+        ) { resultados ->
+
+            if (resultados.values.all { it }) {
+                entrar(biometricPrompt, promptInfo, true)
+            } else {
+                AlertDialog.Builder(this)
+                    .setTitle("Permissões obrigatórias")
+                    .setMessage(
+                        "Você precisa conceder todas as permissões necessárias para utilizar o aplicativo."
+                    )
+                    .setCancelable(false)
+                    .setPositiveButton("Tentar novamente") { _, _ ->
+                        verificarPermissoes()
+                    }
+                    .setNegativeButton("Sair") { _, _ ->
+                        finish()
+                    }
+                    .show()
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen()
@@ -59,13 +102,13 @@ class LoginActivity : AppCompatActivity() {
 
         val executor = ContextCompat.getMainExecutor(this)
 
-        val promptInfo = BiometricPrompt.PromptInfo.Builder()
+        promptInfo = BiometricPrompt.PromptInfo.Builder()
             .setTitle("Money")
             .setSubtitle("Insira a digital ou a senha do dispositivo para entrar no app")
             .setAllowedAuthenticators(BIOMETRIC_STRONG or DEVICE_CREDENTIAL)
             .build()
 
-        val biometricPrompt = BiometricPrompt(this, executor, object : BiometricPrompt.AuthenticationCallback(){
+        biometricPrompt = BiometricPrompt(this, executor, object : BiometricPrompt.AuthenticationCallback(){
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
                 super.onAuthenticationError(errorCode, errString)
                 Toast.makeText(applicationContext, "Erro na autenticação: $errString", Toast.LENGTH_SHORT).show()
@@ -83,7 +126,7 @@ class LoginActivity : AppCompatActivity() {
             }
         })
 
-        entrar(biometricPrompt, promptInfo, true)
+        verificarPermissoes()
 
         ivMostrarSenha.setOnClickListener {//escondendo e mostrando a senha
             mostrarSenha = !mostrarSenha
@@ -95,6 +138,45 @@ class LoginActivity : AppCompatActivity() {
         btnEntrar.setOnClickListener {
             entrar(biometricPrompt, promptInfo, false)
         }
+    }
+
+    private fun verificarPermissoes() {
+
+        val permissoesPendentes = permissoesNecessarias
+            .filter { Build.VERSION.SDK_INT >= it.apiMinima }
+            .filter {
+                ContextCompat.checkSelfPermission(
+                    this,
+                    it.nome
+                ) != PackageManager.PERMISSION_GRANTED
+            }
+
+        if (permissoesPendentes.isEmpty()) {
+            entrar(biometricPrompt, promptInfo, true)
+            return
+        }
+
+        val descricoes = permissoesPendentes.joinToString("\n\n") {
+            "• ${it.descricao}"
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Permissões necessárias")
+            .setMessage(
+                "Para utilizar o aplicativo, precisamos das seguintes permissões:\n\n" +
+                        "$descricoes\n\n" +
+                        "Essas permissões são essenciais para o funcionamento do aplicativo."
+            )
+            .setCancelable(false)
+            .setPositiveButton("Continuar") { _, _ ->
+                permissionLauncher.launch(
+                    permissoesPendentes.map { it.nome }.toTypedArray()
+                )
+            }
+            .setNegativeButton("Sair") { _, _ ->
+                finish()
+            }
+            .show()
     }
 
     private fun entrar(biometricPrompt: BiometricPrompt, promptInfo: BiometricPrompt.PromptInfo, vemLoad: Boolean) {
