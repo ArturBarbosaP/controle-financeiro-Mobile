@@ -1,7 +1,5 @@
 package com.br.money
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -23,19 +21,12 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
-import androidx.work.Constraints
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
 import com.br.money.database.ConexaoAPI
 import com.br.money.database.TokenStorage
 import com.br.money.utils.ResolvedorURL
 import com.br.money.utils.StatusConexao
-import com.br.money.workers.AgendamentoNotificacaoWorker
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
-import java.util.Calendar
-import java.util.concurrent.TimeUnit
 import com.br.money.Money.Companion.usuario_nome
 import com.br.money.models.LoginModel
 import kotlinx.coroutines.Dispatchers
@@ -65,9 +56,6 @@ class LoginActivity : AppCompatActivity() {
         btnEntrar = findViewById(R.id.btnEntrar)
 
         var mostrarSenha = false
-
-        criarCanalNotificacao()
-        criarWorker()
 
         val executor = ContextCompat.getMainExecutor(this)
 
@@ -168,42 +156,6 @@ class LoginActivity : AppCompatActivity() {
                manipularControles(true)
            }
         }
-    }
-
-    private fun criarCanalNotificacao() {
-        val channel = NotificationChannel("notify","Notificações do Money", NotificationManager.IMPORTANCE_HIGH)
-        channel.description = "Habilite as notificações para receber alertas de pre lançamento no dia"
-        val notificationManager: NotificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.createNotificationChannel(channel)
-    }
-
-    private fun criarWorker(){
-        val horario = Calendar.getInstance().apply { //horario que o worker vai rodar
-            timeInMillis = System.currentTimeMillis()
-            set(Calendar.HOUR_OF_DAY, 8)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-
-            if (timeInMillis <= System.currentTimeMillis())
-                add(Calendar.DAY_OF_MONTH, 1)
-        }
-
-        val constraints = Constraints.Builder()
-            .setRequiresBatteryNotLow(false)
-            .build()
-
-        val workRequest = OneTimeWorkRequestBuilder<AgendamentoNotificacaoWorker>() //criando o worker pra rodar todoa dia
-            .setInitialDelay(horario.timeInMillis - System.currentTimeMillis(), TimeUnit.MILLISECONDS)
-            .setConstraints(constraints)
-            .addTag("periodicWork") //tag para pegar o status do worker
-            .build()
-
-        val workManager = WorkManager.getInstance(this)
-        workManager.enqueueUniqueWork(
-            "agendamentoPreLancamentos",
-            ExistingWorkPolicy.KEEP,
-            workRequest
-        )//iniciando o worker
     }
 
     private fun exibirErro(view: View, msg: String, duration: Int){ //exibindo erro na tela
